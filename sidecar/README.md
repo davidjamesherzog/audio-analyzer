@@ -18,6 +18,7 @@ An existing `sidecar/.venv` keeps its original interpreter. If it uses the wrong
 move it aside before running these commands.
 
 ```bash
+rm -rf sidecar/.venv
 python -m venv sidecar/.venv
 sidecar/.venv/bin/python --version
 sidecar/.venv/bin/python -m pip install --upgrade pip setuptools wheel
