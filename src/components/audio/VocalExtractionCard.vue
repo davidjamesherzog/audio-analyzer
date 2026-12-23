@@ -2,7 +2,7 @@
   <q-card data-testid="vocal-extraction-card" flat bordered class="info-card">
     <q-card-section>
       <div class="section-heading">
-        <h2>Source separation</h2>
+        <h2>Audio separation</h2>
         <p>
           Choose the separation process that fits your track. Audio is processed locally and is
           never uploaded.

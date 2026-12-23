@@ -8,51 +8,21 @@ Python 3.10–3.13 is supported on platforms with matching ONNX Runtime wheels. 
 Python 3.10 because the dependency file pins the last ONNX Runtime release with a compatible
 universal macOS wheel.
 
-# Install `pyenv`
+## Virtual environment
 
-Install `pyenv` via Homebrew
+On macOS, follow the [Python 3.10.13 setup instructions](../README.md#set-up-python-31013-on-macos)
+to install pyenv and select the project interpreter.
 
-```bash
-brew install pyenv
-```
-
-Put `pyenv` in your $PATH
-
-```bash
-echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.zshrc
-echo 'command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.zshrc
-echo 'eval "$(pyenv init -)"' >> ~/.zshrc
-```
-
-Install Python 3.10.13
+From the repository root, check `python --version` before creating the environment.
+An existing `sidecar/.venv` keeps its original interpreter. If it uses the wrong version,
+move it aside before running these commands.
 
 ```bash
-pyenv install 3.10.13
-```
-
-Set current version to 3.10.13
-```bash
-pyenv local 3.12.4
-```
-
-An existing virtual environment keeps the interpreter it was originally created with. If
-`sidecar/.venv` already exists, remove it before recreating it. From the repository root:
-
-```bash
-rm -rf sidecar/.venv
 python -m venv sidecar/.venv
 sidecar/.venv/bin/python --version
 sidecar/.venv/bin/python -m pip install --upgrade pip setuptools wheel
 sidecar/.venv/bin/python -m pip install -r sidecar/requirements.txt
 npm run dev:electron
-```
-
-The version check must print Python 3.10.x before continuing. If `python3.10` is managed by pyenv and
-is not available in the current shell, select it first:
-
-```bash
-pyenv local 3.10.13
-python3.10 --version
 ```
 
 The Intel macOS pin is conditional, so Apple silicon, Linux, and Windows continue to use the ONNX
