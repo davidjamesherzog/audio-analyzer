@@ -60,7 +60,7 @@ describe('VocalExtractionCard', () => {
     const wrapper = mountCard()
     const button = wrapper.getComponent({ name: 'QBtn' })
 
-    expect(wrapper.get('h2').text()).toBe('Source separation')
+    expect(wrapper.get('h2').text()).toBe('Audio separation')
     expect(wrapper.get('[data-testid="separation-mode-selector"]').text()).toContain(
       'Basic · 4 stems',
     )
